@@ -53,6 +53,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const { error } = await supabase.auth.signUp({
       email,
       password,
+      options: {
+        // Use current app origin so confirmation links work in both local and deployed environments.
+        emailRedirectTo:
+          typeof window !== 'undefined' ? `${window.location.origin}/auth/callback` : undefined,
+      },
     });
     return { error: error?.message || null };
   };
